@@ -1,3 +1,5 @@
+_site/**
+node_modules/**
 **/*.map
 **/*.min.css
 **/*.min.js

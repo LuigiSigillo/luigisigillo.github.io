@@ -1,9 +1,6 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
+# Add venue badges here (matching the `abbr` field in `_bibliography/papers.bib`).
+# Example:
+# "ICLR":
+#   url: https://iclr.cc/
+#   color: "#00369f"
+{}

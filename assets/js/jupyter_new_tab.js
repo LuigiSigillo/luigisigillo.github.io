@@ -2,7 +2,9 @@ $(document).ready(function () {
   // Let external links in jupyter notebooks open in new tab
   let jupyterNotebooks = $(".jupyter-notebook-iframe-container");
   jupyterNotebooks.each(function () {
-    let iframeBody = $(this).find("iframe").get(0).contentWindow.document.body;
+    let iframe = $(this).find("iframe").get(0);
+    let iframeBody = iframe && iframe.contentWindow && iframe.contentWindow.document && iframe.contentWindow.document.body;
+    if (!iframeBody) return;
     // Get all <a> elements in the bodyElement
     let links = $(iframeBody).find("a");
 

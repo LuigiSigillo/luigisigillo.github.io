@@ -25,9 +25,7 @@ Hello there👋, I am Luigi Sigillo.
 
 <!-- During my doctoral studies I held a visiting researcher 🧳 at the [Visual Understanding and Generation (VUG) Lab](https://shengfenghe.github.io/group) at the [School of Computing and Information Systems, SMU](https://scis.smu.edu.sg/), working with Professor [Shengfeng He](https://shengfenghe.github.io/). -->
 
-👨‍💻 Prior to my doctoral studies, I worked as a **Machine Learning Engineer** at [Omninext](https://omninext.it/) and completed my **MSc** at [Sapienza University Of Rome](https://www.uniroma1.it/it/) and **BSc** at [Roma Tre University](https://www.uniroma3.it/) both in Computer Science Engineering..
-
-<!-- Before starting the PhD, I first completed the **BSc** at [Roma Tre University](https://www.uniroma3.it/) and the **MSc** at [Sapienza University Of Rome](https://www.uniroma1.it/it/), both in **Computer Science Engineering** 🎓, and then worked as a full time **Machine Learning Engineer** 👨‍💻 for [omninext](https://omninext.it/). -->
+👨‍💻 Prior to my doctoral studies, I worked as a **Machine Learning Engineer** at **Omninext** and completed my **MSc** at [Sapienza University Of Rome](https://www.uniroma1.it/it/) and **BSc** at [Roma Tre University](https://www.uniroma3.it/) both in Computer Science Engineering.
 
 <!-- My main research focus is *generative deep learning* 🧠, with a particular emphasis on **diffusion models** 🌫️ applied to various types of imagery 🖼️, including **aerial** 🛰️ and **medical** 🏥 images. More broadly, I’m interested in **computer vision** 👁️ and **multimodal representation learning** 🔀. -->
 

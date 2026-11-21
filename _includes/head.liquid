@@ -101,7 +101,8 @@
     href="{{ site.third_party_libraries.highlightjs.url.css.light }}"
     integrity="{{ site.third_party_libraries.highlightjs.integrity.css.light }}"
     crossorigin="anonymous"
-    media="screen and (prefers-color-scheme: light)"
+    media=""
+    id="highlight_theme_diff2html_light"
   >
   <link
     defer
@@ -109,7 +110,8 @@
     href="{{ site.third_party_libraries.highlightjs.url.css.dark }}"
     integrity="{{ site.third_party_libraries.highlightjs.integrity.css.dark }}"
     crossorigin="anonymous"
-    media="screen and (prefers-color-scheme: dark)"
+    media="none"
+    id="highlight_theme_diff2html_dark"
   >
   <link
     defer
@@ -118,6 +120,11 @@
     integrity="{{ site.third_party_libraries.diff2html.integrity.css }}"
     crossorigin="anonymous"
   >
+  {% if site.enable_darkmode %}
+    <script>
+      setHighlight(determineComputedTheme());
+    </script>
+  {% endif %}
 {% endif %}
 
 {% if page.images %}

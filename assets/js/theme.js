@@ -64,7 +64,9 @@ let applyTheme = () => {
   // Set jupyter notebooks themes.
   let jupyterNotebooks = document.getElementsByClassName("jupyter-notebook-iframe-container");
   for (let i = 0; i < jupyterNotebooks.length; i++) {
-    let bodyElement = jupyterNotebooks[i].getElementsByTagName("iframe")[0].contentWindow.document.body;
+    let iframe = jupyterNotebooks[i].getElementsByTagName("iframe")[0];
+    let bodyElement = iframe && iframe.contentWindow && iframe.contentWindow.document && iframe.contentWindow.document.body;
+    if (!bodyElement) continue;
     if (theme == "dark") {
       bodyElement.setAttribute("data-jp-theme-light", "false");
       bodyElement.setAttribute("data-jp-theme-name", "JupyterLab Dark");
@@ -75,20 +77,29 @@ let applyTheme = () => {
   }
 
   // Updates the background of medium-zoom overlay.
-  if (typeof medium_zoom !== "undefined") {
-    medium_zoom.update({
-      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+  if (typeof window.medium_zoom !== "undefined") {
+    window.medium_zoom.update({
+      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for transparency.
     });
   }
 };
 
 let setHighlight = (theme) => {
+  const lightTheme = document.getElementById("highlight_theme_light");
+  const darkTheme = document.getElementById("highlight_theme_dark");
+  const diffLight = document.getElementById("highlight_theme_diff2html_light");
+  const diffDark = document.getElementById("highlight_theme_diff2html_dark");
+
   if (theme == "dark") {
-    document.getElementById("highlight_theme_light").media = "none";
-    document.getElementById("highlight_theme_dark").media = "";
+    if (lightTheme) lightTheme.media = "none";
+    if (darkTheme) darkTheme.media = "";
+    if (diffLight) diffLight.media = "none";
+    if (diffDark) diffDark.media = "";
   } else {
-    document.getElementById("highlight_theme_dark").media = "none";
-    document.getElementById("highlight_theme_light").media = "";
+    if (darkTheme) darkTheme.media = "none";
+    if (lightTheme) lightTheme.media = "";
+    if (diffDark) diffDark.media = "none";
+    if (diffLight) diffLight.media = "";
   }
 };
 
@@ -186,11 +197,16 @@ let setVegaLiteTheme = (theme) => {
   });
 };
 
+let transThemeTimeout = null;
 let transTheme = () => {
   document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
+  if (transThemeTimeout) {
+    window.clearTimeout(transThemeTimeout);
+  }
+  transThemeTimeout = window.setTimeout(() => {
     document.documentElement.classList.remove("transition");
-  }, 500);
+    transThemeTimeout = null;
+  }, 750);
 };
 
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
@@ -228,9 +244,11 @@ let initTheme = () => {
   document.addEventListener("DOMContentLoaded", function () {
     const mode_toggle = document.getElementById("light-toggle");
 
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
+    if (mode_toggle) {
+      mode_toggle.addEventListener("click", function () {
+        toggleThemeSetting();
+      });
+    }
   });
 
   // Add event listener to the system theme preference change.

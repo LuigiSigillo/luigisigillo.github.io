@@ -18,9 +18,9 @@
      * To account for this, a minimal delay was introduced before computing the
      * values.
      */
-    window.onload = function () {
+    window.addEventListener('load', function () {
       setTimeout(progressBarSetup, 50);
-    };
+    });
     /*
      * We set up the bar according to the browser.
      * If the browser supports the progress element we use that.
@@ -33,10 +33,16 @@
           progressBar.attr({ value: getCurrentScrollPosition() });
         });
         $(window).on('resize', initializeProgressElement);
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(initializeProgressElement).observe(document.body);
+        }
       } else {
         resizeProgressBar();
         $(document).on('scroll', resizeProgressBar);
         $(window).on('resize', resizeProgressBar);
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(resizeProgressBar).observe(document.body);
+        }
       }
     }
     /*
@@ -51,7 +57,7 @@
     function initializeProgressElement() {
       let navbarHeight = $('#navbar').outerHeight(true);
       $('body').css({ 'padding-top': navbarHeight });
-      $('progress-container').css({ 'padding-top': navbarHeight });
+      $('.progress-container').css({ 'padding-top': navbarHeight });
       progressBar.css({ top: navbarHeight });
       progressBar.attr({
         max: getDistanceToScroll(),

@@ -10,9 +10,6 @@ categories: sample-posts
 FamilyMart
 
 <div class="row mt-3">
-    <!-- <div class="col-sm mt-3 mt-md-0">
-        {% include audio.liquid path="https://cdn.pixabay.com/download/audio/2022/06/25/audio_69a61cd6d6.mp3" controls=true %}
-    </div> -->
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFD5lJE6CSOTFnJccFkXA1jClCt2VNLdmonA&s" class="img-fluid rounded z-depth-1" %}
     </div>
