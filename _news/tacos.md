@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our workshop <a href="https://tacos-workshop.github.io/"><strong>"Trusting AI Co-Scientists in Experimental Life Sciences (TACoS)"</strong></a> has been accepted at <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a> (40/238 proposals accepted, 16.8% acceptance rate). See you in San Francisco!
+Our workshop <strong><a href="https://tacos-workshop.github.io/">"Trusting AI Co-Scientists in Experimental Life Sciences (TACoS)"</a></strong> has been accepted at <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a> — see you in San Francisco!
