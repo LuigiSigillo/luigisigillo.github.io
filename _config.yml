@@ -261,7 +261,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "new/*", "new/**/*", "new/index.html", "new/data/content.js"]
   uglifier_args:
     harmony: true
 
