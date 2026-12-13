@@ -20,7 +20,7 @@ window.SITE_DATA = {
     affiliation: "EMBL Rome · Petroni Group",
     status: "Postdoctoral Fellow · EMBL Rome",
     eyebrow: "POSTDOCTORAL FELLOW · EMBL ROME · ARISE2 MARIE CURIE",
-    tagline: "Building agentic, multimodal, and wavelet-driven AI systems to accelerate scientific discovery.",
+    tagline: "AI for science, generative models, and multimodal learning.",
     portrait: "media/img/prof_pic.png",
     portraitCaption: "Rome, IT · Ph.D. Sapienza '25",
     cvPdf: "media/pdf/Luigi_Sigillo_CV.pdf",
