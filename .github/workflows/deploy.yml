@@ -11,6 +11,10 @@ on:
       - "_plugins/**"
       - "_sass/**"
       - "assets/**"
+      - "data/**"
+      - "media/**"
+      - "robots.txt"
+      - "sitemap.xml"
       - "Gemfile"
       - "Gemfile.lock"
       - "purgecss.config.js"
@@ -42,6 +46,10 @@ on:
       - "_plugins/**"
       - "_sass/**"
       - "assets/**"
+      - "data/**"
+      - "media/**"
+      - "robots.txt"
+      - "sitemap.xml"
       - "Gemfile"
       - "Gemfile.lock"
       - "purgecss.config.js"
@@ -89,8 +97,16 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Assemble site (new at /, old Jekyll at /old/) 📦
+        run: |
+          rm -rf _dist
+          mkdir -p _dist/old
+          cp -r _site/. _dist/old/
+          cp index.html 404.html robots.txt sitemap.xml _dist/
+          cp -r data media new _dist/
+          touch _dist/.nojekyll
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: _site
+          folder: _dist

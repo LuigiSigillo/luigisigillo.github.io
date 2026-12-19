@@ -17,7 +17,7 @@ lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: prof_pic.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://luigisigillo.github.io # the base hostname & protocol for your site
-baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
+baseurl: /old # the subpath of your site, e.g. /blog/. Leave blank for root
 last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 
@@ -206,24 +206,32 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - 404.html
+  - _dist/
   - assets/jupyter/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
+  - data/
   - Dockerfile
   - docker-compose.yml
   - docker-compose-slim.yml
   - FAQ.md
   - Gemfile
   - Gemfile.lock
+  - index.html
   - INSTALL.md
   - LICENSE
   - lighthouse_results/
+  - media/
+  - new/
   - package.json
   - package-lock.json
   - purgecss.config.js
   - README.md
   - readme_preview/
+  - robots.txt
+  - sitemap.xml
   - vendor
 keep_files:
   - CNAME

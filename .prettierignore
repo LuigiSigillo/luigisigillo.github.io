@@ -1,4 +1,5 @@
 _site/**
+_dist/**
 node_modules/**
 **/*.map
 **/*.min.css
