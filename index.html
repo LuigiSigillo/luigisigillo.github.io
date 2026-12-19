@@ -1890,8 +1890,13 @@
         function updateHeaderScroll() {
           siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
           let activeId = "";
-          for (const el of navTargets) {
-            if (el.getBoundingClientRect().top <= 140) activeId = el.id;
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+          if (atBottom && navTargets.length) {
+            activeId = navTargets[navTargets.length - 1].id;
+          } else {
+            for (const el of navTargets) {
+              if (el.getBoundingClientRect().top <= 140) activeId = el.id;
+            }
           }
           navAnchors.forEach((a) => a.classList.toggle("is-current", activeId && a.getAttribute("href") === "#" + activeId));
         }
@@ -2027,7 +2032,7 @@
 
         function snapSpiralTo(idx) {
           const step = (Math.PI * 2) / featured.length;
-          const desired = Math.PI / 2 - idx * step;
+          const desired = Math.PI / 2 + idx * step;
           let diff = ((desired - sAngle + Math.PI) % (Math.PI * 2)) - Math.PI;
           if (diff < -Math.PI) diff += Math.PI * 2;
           sTargetAngle = sAngle + diff;
@@ -2104,7 +2109,7 @@
             let bestDepth = -1;
 
             orbitEls.forEach((el, i) => {
-              const a = sAngle + (i / orbitEls.length) * Math.PI * 2;
+              const a = sAngle - (i / orbitEls.length) * Math.PI * 2;
               const x = Math.cos(a) * rx;
               const y = Math.sin(a) * ry;
               const depth = (Math.sin(a) + 1) / 2;
