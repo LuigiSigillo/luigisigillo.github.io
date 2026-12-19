@@ -2137,6 +2137,7 @@
         const FILTERS = [
           ["all", "All"],
           ["selected", "Selected"],
+          ["ai4science", "AI for Science"],
           ["diffusion", "Diffusion"],
           ["wavelets", "Wavelets"],
           ["multimodal", "Multimodal"],
@@ -2155,9 +2156,6 @@
         }
 
         function resolveDefaultYear(years) {
-          const nowYear = new Date().getFullYear();
-          if (years.includes(nowYear)) return nowYear;
-          if (years.includes(nowYear - 1)) return nowYear - 1;
           return years[0];
         }
 
@@ -2303,7 +2301,7 @@
             orgUrl: "https://petronilab.org/",
             bullets: [
               "ARISE2 Marie Curie Fellow designing agentic AI for natural-language semantic figure retrieval from Europe PMC.",
-              "Building open-source multimodal search infrastructure (EMBL AI Librarian) across 40M+ scientific records.",
+              "Building open-source multimodal search infrastructure (EMBL AI Librarian, accepted at ICLR 2027) across 40M+ scientific records.",
               "Collaborating on LLM/LVLM retrieval systems and intersectoral technology transfer.",
             ],
           },

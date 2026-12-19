@@ -70,7 +70,7 @@ window.SITE_DATA = {
       index: "01",
       title: "AI for Science & Agents",
       description: "Agentic retrieval over scientific literature, semantic figure indexing (Europe PMC), tool use, and lab-in-the-loop workflows.",
-      filterKey: "multimodal",
+      filterKey: "ai4science",
     },
     {
       index: "02",
@@ -93,6 +93,11 @@ window.SITE_DATA = {
   ],
 
   news: [
+    {
+      date: "2026 · 12 · 19",
+      type: "PAPER",
+      html: `Our paper <strong><a href="https://openreview.net/forum?id=XHSWDmsGta" target="_blank" rel="noopener">"Agents Don't Need a New Index: A Scientific Knowledge Layer over Lexical Search"</a></strong> (Librarian, <a href="https://arxiv.org/abs/2607.28229" target="_blank" rel="noopener">arXiv</a>) has been accepted at <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener">ICLR 2027</a> — see you in San Francisco!`,
+    },
     {
       date: "2026 · 12 · 10",
       type: "WORKSHOP",
@@ -181,6 +186,46 @@ window.SITE_DATA = {
   ],
 
   publications: [
+    {
+      id: "librarian-2027",
+      year: 2027,
+      month: 4,
+      selected: true,
+      highlight: false,
+      venueShort: "ICLR 2027",
+      venueFull: "International Conference on Learning Representations (ICLR)",
+      title: "Agents Don't Need a New Index: A Scientific Knowledge Layer over Lexical Search",
+      authors: [
+        "Luigi Sigillo",
+        "Matteo Silvestri",
+        "Francesco Tabaro",
+        "Rajat Bhatnagar",
+        "Syed Irtaza Mubashar",
+        "Matt Jeffryes",
+        "Daljit Nijjer",
+        "Vittorio Perera",
+        "Ola Spjuth",
+        "Julio Saez-Rodriguez",
+        "Melissa Harrison",
+        "Fabio Petroni",
+      ],
+      summary:
+        "Introduces EMBL AI Librarian, an LLM-orchestrated scientific knowledge layer over Europe PMC's live lexical search (40M+ records) that returns grounded evidence for AI agents.",
+      tags: ["ai4science"],
+      preview: "https://arxiv.org/html/2607.28229v1/PMC_Librarian_v5.png",
+      links: {
+        paper: "https://openreview.net/forum?id=XHSWDmsGta",
+        arxiv: "https://arxiv.org/abs/2607.28229",
+        code: "https://github.com/petroni-lab/librarian",
+      },
+      bibtex: `@inproceedings{sigillo2027librarian,
+  title     = {Agents Don't Need a New Index: A Scientific Knowledge Layer over Lexical Search},
+  author    = {Sigillo, Luigi and Silvestri, Matteo and Tabaro, Francesco and Bhatnagar, Rajat and Mubashar, Syed Irtaza and Jeffryes, Matt and Nijjer, Daljit and Perera, Vittorio and Spjuth, Ola and Saez-Rodriguez, Julio and Harrison, Melissa and Petroni, Fabio},
+  booktitle = {The Fifteenth International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=XHSWDmsGta}
+}`,
+    },
     {
       id: "lwd-2026",
       year: 2026,
@@ -678,7 +723,7 @@ window.SITE_DATA = {
     {
       name: "Librarian",
       repo: "petroni-lab/librarian",
-      tag: "EMBL · AI4Science",
+      tag: "ICLR 2027 · EMBL",
       featured: true,
       description: "Life-sciences knowledge layer enabling AI agents to query 40M+ Europe PMC records in natural language with grounded citations.",
       url: "https://github.com/petroni-lab/librarian",
